@@ -1,0 +1,620 @@
+
+                <!DOCTYPE html>
+                <html lang="zh">
+                <head>
+                  <meta charset="UTF-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                  <title>Page 2</title>
+                  <style>
+                    *,
+                    *::before,
+                    *::after {
+                      box-sizing: border-box;
+                      margin: 0;
+                    }
+                    .iframe-outer {
+                      position: fixed;
+                      top: 0;
+                      left: 0;
+                      bottom: 0;
+                      right: 0;
+                      display: flex;
+                      justify-content: center;
+                      background-color: #E0E0E0;
+                    }
+                    .iframe-wrapper {
+                      width: 100%;
+                      height: 100%;
+                      margin: 0 auto;
+                      transform-origin: center top;
+                      flex-shrink: 0;
+                    }
+                    #dynamicIframe {
+                      border: none;
+                      width: 100%;
+                      height: 100%;
+                    }
+                  </style>
+                  <script>
+                const width = 1920
+                const height = 1080
+                const resolutionRatio = width && height ? width / height : 1
+                const pageNameMap = {
+                  'page_1': 'Page 1',
+    'page_2': 'Page 2'
+                }
+                function setIframeSize(w, h) {
+                  const currentContainerRadio = w / h
+                  let widthValue = w
+                  let heightValue = h
+                  let zoom = 1
+                  if (currentContainerRadio > resolutionRatio) {
+                    widthValue = h * resolutionRatio
+                    heightValue = h
+                  } else {
+                    widthValue = w
+                    heightValue = w / resolutionRatio
+                  }
+                  zoom = width ? widthValue / width : 1
+                  return {
+                    width: widthValue / zoom + 'px',
+                    height: heightValue / zoom + 'px',
+                    zoom,
+                  }
+                }
+                function adjustIframeSize() {
+                  const iframeWrapper = document.querySelector(".iframe-wrapper")
+                  const { width, height, zoom } = setIframeSize(window.innerWidth, window.innerHeight)
+                  iframeWrapper.style.height = height
+                  iframeWrapper.style.width = width
+                  iframeWrapper.style.transform = 'scale(' + zoom + ')'
+                }
+                function sanitizeFilename(name) {
+                  return name.replace(/[\/:*?"<>|]/g, '_')
+                }
+                function handlePostMessage(event) {
+                  if (!event.data) {
+                    return
+                  }
+                  const { type, targetPageId } = event.data
+                  const targetPageName = pageNameMap[targetPageId]
+                  if (type === "iframeNavigation" && targetPageId && targetPageName) {
+                    window.location.href = targetPageName + '.html'
+                  }
+                }
+                window.addEventListener('message', handlePostMessage)
+                window.onload = adjustIframeSize
+                window.onresize = adjustIframeSize
+                window.onunload = () => {
+                  window.removeEventListener('message', handlePostMessage)
+                }
+              </script>
+                </head>
+                <body>
+                  <div class="iframe-outer">
+                    <div class="iframe-wrapper">
+                      <iframe id="dynamicIframe" srcdoc='<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>磁力营销后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/3/3.1.0/iconify.min.js"></script>
+    <style>
+    /* Custom scrollbar for webkit browsers */
+    .sidebar-nav::-webkit-scrollbar {
+        width: 6px;
+    }
+    .sidebar-nav::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .sidebar-nav::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 3px;
+    }
+    .sidebar-nav::-webkit-scrollbar-thumb:hover {
+        background: #9ca3af;
+    }
+    
+    .active-link {
+        position: relative;
+    }
+    .active-link::before {
+        content: &#39;&#39;;
+        position: absolute;
+        left: -8px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 70%;
+        width: 4px;
+        background-color: #2563eb;
+        border-radius: 2px;
+    }
+
+    /* Keep open state even when collapsed for sub-menus */
+    .sidebar-toggle.open + ul {
+      display: block;
+    }
+
+</style>
+<style>
+#iay6qq.spark-custom-iay6qq {
+  text-align: center;
+}
+
+#i1vr1m.spark-custom-i1vr1m {
+  font-family:
+    Arial Black,
+    Gadget,
+    sans-serif;
+}
+
+/* Table optimization for better layout */
+.overflow-x-auto table {
+  min-width: 1200px;
+}
+
+/* Compact table styling */
+.overflow-x-auto table th,
+.overflow-x-auto table td {
+  white-space: nowrap;
+}
+
+/* Red packet rules column styling */
+.overflow-x-auto table td:nth-child(4) {
+  white-space: normal;
+  min-width: 140px;
+}
+
+/* Red packet content column styling */
+.overflow-x-auto table td:nth-child(5) {
+  white-space: normal;
+  max-width: 120px;
+  word-wrap: break-word;
+}
+
+</style>
+  <script src="./assets/static/uxbot/25_6/holder.js"></script><style>
+#iay6qq.spark-custom-iay6qq {
+  text-align: center;
+}
+
+#i1vr1m.spark-custom-i1vr1m {
+  font-family: "Arial Black", Gadget, sans-serif;
+}
+
+</style></head>
+  <body class="bg-gray-100">
+    <div class="flex h-screen bg-gray-100 font-sans">
+      <!-- Sidebar -->
+      <aside class="w-64 flex-shrink-0 bg-[#f7f8fa] border-r border-gray-200 flex flex-col">
+        <div class="h-16 flex items-center justify-center px-4 border-b border-gray-200">
+          <h1 class="text-xl font-bold text-gray-800">磁力营销后台</h1>
+        </div>
+        <nav class="flex-1 overflow-y-auto pt-4 sidebar-nav">
+          <ul>
+            <li class="px-4 mb-2">
+              <a href="#" id="ivjaw" class="flex items-center justify-between p-2 text-gray-600 hover:bg-gray-200 rounded-md sidebar-toggle ivjaw spark-custom-ivjaw"><div class="flex items-center">
+                  <span class="iconify w-5 h-5" data-icon="mdi:chart-line"></span><span id="ifexg" class="ml-3 ifexg spark-custom-ifexg"><font dir="auto" id="iuynz8"><font dir="auto" id="iznpwg" class="iznpwg spark-custom-iznpwg">内循环营销</font></font></span>
+                </div>
+                <span class="iconify transform transition-transform duration-200" data-icon="mdi:chevron-down" id="igp5y"></span></a>
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <a href="#" id="ib3of" class="flex items-center justify-between p-2 text-gray-600 hover:bg-gray-200 rounded-md sidebar-toggle open ib3of spark-custom-ib3of"><div class="flex items-center">
+                  <span class="iconify w-5 h-5" data-icon="mdi:recycle"></span><span class="ml-3">外循环营销</span>
+                </div>
+                <span class="iconify transform transition-transform duration-200 rotate-180" data-icon="mdi:chevron-down"></span></a>
+              <ul class="pl-4 mt-1 space-y-1">
+                <li>
+                  <a href="#" class="flex items-center justify-between p-2 text-gray-600 hover:bg-gray-200 rounded-md sidebar-toggle open"><div class="flex items-center">
+                      <span class="ml-4">激励管理</span>
+                    </div>
+                    <span class="iconify transform transition-transform duration-200 rotate-180" data-icon="mdi:chevron-down"></span></a>
+                  <ul class="pl-8 mt-1 space-y-1">
+                    <li class="relative">
+                      <a href="#" id="iaqc4m" class="block p-2 text-blue-600 bg-blue-100 rounded-md active-link iaqc4m spark-custom-iaqc4m">红包列表</a>
+                    </li>
+                    <li>
+                      <a href="#" class="block p-2 text-gray-600 hover:bg-gray-200 rounded-md">红包任务列表</a>
+                    </li>
+                    <li>
+                      <a href="#" class="block p-2 text-gray-600 hover:bg-gray-200 rounded-md">红包管理工具</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <a href="#" class="flex items-center justify-between p-2 text-gray-600 hover:bg-gray-200 rounded-md sidebar-toggle"><div class="flex items-center">
+                  <span class="iconify w-5 h-5" data-icon="mdi:account-heart-outline"></span><span class="ml-3">粉条营销</span>
+                </div>
+                <span class="iconify transform transition-transform duration-200" data-icon="mdi:chevron-down"></span></a>
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+            <li class="px-4 mb-2">
+              <a href="#" id="iudigi" class="flex items-center justify-between p-2 text-gray-600 hover:bg-gray-200 rounded-md sidebar-toggle iudigi spark-custom-iudigi"><div class="flex items-center">
+                  <span class="iconify w-5 h-5" data-icon="mdi:puzzle-outline"></span><span id="iqnzof" class="ml-3 iqnzof spark-custom-iqnzof">公共能力</span>
+                </div>
+                <span class="iconify transform transition-transform duration-200" data-icon="mdi:chevron-down"></span></a>
+              <ul class="pl-8 mt-1 space-y-1 hidden">
+                <!-- Submenu items here -->
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- Main content -->
+      <main class="flex-1 flex flex-col overflow-hidden">
+        <div id="iiccw9" class="flex-1 overflow-x-hidden overflow-y-auto bg-[#f0f2f5] iiccw9 spark-custom-iiccw9">
+          <div class="p-6">
+            <div data-section-id="RedPacketListSection" data-section-type="section" id="itxki8" style="width: 100%">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-xl font-semibold text-gray-800">红包列表</h2>
+                <p id="iymkk5" class="text-gray-500 mt-1">
+                  可根据红包ID、红包名称等条件查询红包信息
+                </p>
+                <div class="mt-6">
+                  <div id="ilmbfv" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-end">
+                    <div class="flex items-center">
+                      <label class="text-gray-600 w-24 text-right pr-4">红包ID</label><input type="text" placeholder="请输入要查询的红包ID" id="ipq1qh" class="p-2 border border-gray-300 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500 ipq1qh spark-custom-ipq1qh">
+                    </div>
+                    <div class="flex items-center">
+                      <label class="text-gray-600 w-24 text-right pr-4">红包名称</label><input type="text" placeholder="请输入要查询的红包名称" class="p-2 border border-gray-300 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center">
+                      <label class="text-gray-600 w-24 text-right pr-4">创建人</label><input type="text" placeholder="请输入创建人" class="p-2 border border-gray-300 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center col-span-1 md:col-span-2">
+                      <label class="text-gray-600 w-24 text-right pr-4">创建时间</label>
+                      <div class="flex items-center border border-gray-300 rounded-md w-full">
+                        <input type="text" placeholder="开始日期" class="p-2 w-1/2 focus:outline-none rounded-l-md"><span class="px-2 text-gray-400">→</span><input type="text" placeholder="结束日期" class="p-2 w-1/2 focus:outline-none"><span class="iconify text-gray-400 mr-2" data-icon="mdi:calendar-blank-outline"></span>
+                      </div>
+                    </div>
+                    <div class="flex space-x-2">
+                      <button id="iottev" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 iottev spark-custom-iottev">
+                        筛选</button><button class="bg-gray-200 text-gray-800 px-6 py-2 rounded-md hover:bg-gray-300">
+                        重置
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="iy1e5c" class="bg-white p-6 rounded-lg shadow-sm mt-6 iy1e5c spark-custom-iy1e5c">
+                <div class="flex justify-end space-x-2 mb-4">
+                  <button id="ivcgqf" class="bg-white text-gray-800 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50 ivcgqf spark-custom-ivcgqf">
+                    批量上线红包</button><button id="open-modal-btn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 open-modal-btn spark-custom-open-modal-btn">
+                    + 创建红包
+                  </button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm text-left text-gray-500">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                      <tr>
+                        <th scope="col" id="ihqbea" class="p-4 ihqbea spark-custom-ihqbea">
+                          <input type="checkbox" id="ixa4es" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 ixa4es spark-custom-ixa4es">
+                        </th>
+                        <th scope="col" class="px-4 py-3 w-32">红包ID</th>
+                        <th scope="col" class="px-4 py-3 w-28">红包名称</th>
+                        <th scope="col" class="px-4 py-3 w-36">红包规则</th>
+                        <th scope="col" id="i1vr1m" class="px-4 py-3 w-32 i1vr1m spark-custom-i1vr1m">
+                          红包文案
+                        </th>
+                        <th scope="col" id="ixz6kh" class="px-4 py-3 w-32 ixz6kh spark-custom-ixz6kh ixz6kh">
+                          关联预算ID
+                        </th>
+                        <th scope="col" id="iay6qq" class="px-4 py-3 w-20 iay6qq spark-custom-iay6qq iay6qq">
+                          发放限制
+                        </th>
+                        <th scope="col" class="px-4 py-3 w-28">
+                          红包使用有效期
+                        </th>
+                        <th scope="col" class="px-4 py-3 w-24">创建人</th>
+                        <th scope="col" class="px-4 py-3 w-32">创建时间</th>
+                        <th scope="col" class="px-4 py-3 w-32">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="w-4 p-4">
+                          <input type="checkbox" id="i4zqwl" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 i4zqwl spark-custom-i4zqwl">
+                        </td>
+                        <td class="px-4 py-4 text-gray-900 text-sm">
+                          809571708411187284
+                        </td>
+                        <td class="px-4 py-4 text-sm">周期稳投新客红包</td>
+                        <td class="px-4 py-4 text-sm">
+                          <div class="space-y-1">
+                            <div class="text-xs text-gray-500">
+                              红包类型：消返红包
+                            </div>
+                            <div class="text-xs text-gray-500">
+                              金额：<span class="text-red-500 font-medium">158.00元</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-4 py-4 text-sm">专属福利来袭！</td>
+                        <td class="px-4 py-4 text-sm">123456789012345</td>
+                        <td class="px-4 py-4 text-sm text-center">1</td>
+                        <td class="px-4 py-4 text-sm">30天</td>
+                        <td class="px-4 py-4 text-sm">lisimeng03</td>
+                        <td class="px-4 py-4 text-sm">2025-10-23 04:27:00</td>
+                        <td class="px-4 py-4 text-blue-600 space-x-1 text-sm">
+                          <a href="#" class="font-medium text-gray-400 cursor-not-allowed">上线</a><a href="#" class="font-medium hover:underline">下线</a><a href="#" class="font-medium text-gray-400 cursor-not-allowed">编辑</a><a href="#" class="font-medium hover:underline">复制</a><a href="#" class="font-medium hover:underline">查看</a>
+                        </td>
+                      </tr>
+                      <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="w-4 p-4">
+                          <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        </td>
+                        <td id="iz12ki" class="px-4 py-4 text-gray-900 text-sm iz12ki spark-custom-iz12ki">
+                          809571612605030427
+                        </td>
+                        <td id="ig2udk" class="px-4 py-4 text-sm ig2udk spark-custom-ig2udk">
+                          中小新客红包
+                        </td>
+                        <td class="px-4 py-4 text-sm">
+                          <div class="space-y-1">
+                            <div class="text-xs text-gray-500">
+                              红包类型：立减红包
+                            </div>
+                            <div class="text-xs text-gray-500">
+                              金额：<span class="text-red-500 font-medium">88.00元</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-4 py-4 text-sm">专属福利来袭！</td>
+                        <td class="px-4 py-4 text-sm">234567890123456</td>
+                        <td class="px-4 py-4 text-sm text-center">1</td>
+                        <td class="px-4 py-4 text-sm">30天</td>
+                        <td class="px-4 py-4 text-sm">lisimeng03</td>
+                        <td class="px-4 py-4 text-sm">2025-10-23 04:27:00</td>
+                        <td class="px-4 py-4 text-blue-600 space-x-1 text-sm">
+                          <a href="#" class="font-medium text-gray-400 cursor-not-allowed">上线</a><a href="#" class="font-medium hover:underline">下线</a><a href="#" class="font-medium text-gray-400 cursor-not-allowed">编辑</a><a href="#" class="font-medium hover:underline">复制</a><a href="#" class="font-medium hover:underline">查看</a>
+                        </td>
+                      </tr>
+                      <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="w-4 p-4">
+                          <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        </td>
+                        <td class="px-4 py-4 text-gray-900 text-sm">
+                          809571489251204924
+                        </td>
+                        <td class="px-4 py-4 text-sm">短剧智投红包</td>
+                        <td class="px-4 py-4 text-sm">
+                          <div class="space-y-1">
+                            <div class="text-xs text-gray-500">
+                              红包类型：消返红包
+                            </div>
+                            <div class="text-xs text-gray-500">
+                              金额：<span class="text-red-500 font-medium">268.00元</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-4 py-4 text-sm">专属福利来袭！</td>
+                        <td class="px-4 py-4 text-sm">345678901234567</td>
+                        <td class="px-4 py-4 text-sm text-center">1</td>
+                        <td class="px-4 py-4 text-sm">30天</td>
+                        <td class="px-4 py-4 text-sm">lisimeng03</td>
+                        <td class="px-4 py-4 text-sm">2025-10-23 04:27:00</td>
+                        <td class="px-4 py-4 text-blue-600 space-x-1 text-sm">
+                          <a href="#" class="font-medium text-gray-400 cursor-not-allowed">上线</a><a href="#" class="font-medium hover:underline">下线</a><a href="#" class="font-medium text-gray-400 cursor-not-allowed">编辑</a><a href="#" class="font-medium hover:underline">复制</a><a href="#" class="font-medium hover:underline">查看</a>
+                        </td>
+                      </tr>
+                      <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="w-4 p-4">
+                          <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        </td>
+                        <td class="px-4 py-4 text-gray-900 text-sm">
+                          456789012345678901
+                        </td>
+                        <td class="px-4 py-4 text-sm">升维专用红包</td>
+                        <td class="px-4 py-4 text-sm">
+                          <div class="space-y-1">
+                            <div class="text-xs text-gray-500">
+                              红包类型：立减红包
+                            </div>
+                            <div class="text-xs text-gray-500">
+                              金额：<span class="text-red-500 font-medium">128.00元</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-4 py-4 text-sm">专属福利来袭！</td>
+                        <td class="px-4 py-4 text-sm">456789012345678</td>
+                        <td class="px-4 py-4 text-sm text-center">1</td>
+                        <td class="px-4 py-4 text-sm">30天</td>
+                        <td class="px-4 py-4 text-sm">lisimeng03</td>
+                        <td class="px-4 py-4 text-sm">2025-10-23 04:27:00</td>
+                        <td class="px-4 py-4 text-blue-600 space-x-1 text-sm">
+                          <a href="#" class="font-medium text-gray-400 cursor-not-allowed">上线</a><a href="#" class="font-medium hover:underline">下线</a><a href="#" class="font-medium text-gray-400 cursor-not-allowed">编辑</a><a href="#" class="font-medium hover:underline">复制</a><a href="#" class="font-medium hover:underline">查看</a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Modal -->
+    <div id="create-modal" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden create-modal spark-custom-create-modal">
+      <div id="modal-panel" class="fixed top-0 right-0 h-full w-1/3 bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="flex flex-col h-full">
+          <div class="flex items-center justify-between p-4 border-b">
+            <h2 class="text-lg font-semibold">创建红包</h2>
+            <button id="close-modal" class="text-gray-500 hover:text-gray-800">
+              <span class="iconify w-6 h-6" data-icon="mdi:close"></span>
+            </button>
+          </div>
+          <div class="flex-1 p-6 overflow-y-auto">
+            <div class="mb-6">
+              <h3 class="text-md font-semibold text-gray-800 mb-4">基础信息</h3>
+              <div class="space-y-4">
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600"><span class="text-red-500 mr-1">*</span>红包名称</label><input type="text" placeholder="请输入红包名称, 12字以内" id="ip68u3" class="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ip68u3 spark-custom-ip68u3">
+                </div>
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600">关联活动名称</label><input type="text" placeholder="请输入关联活动名称" class="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-md font-semibold text-gray-800 mb-4">红包设置</h3>
+              <div class="space-y-4">
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600">使用规则</label>
+                  <div class="flex items-center flex-grow">
+                    <span class="mr-4">红包金额</span>
+                    <div class="relative flex-grow">
+                      <input type="text" placeholder="请输入0-300000的数字" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 pr-12"><span class="absolute right-0 top-0 h-full px-3 flex items-center bg-gray-100 border-l text-gray-600 rounded-r-md">元</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600"><span class="text-red-500 mr-1">*</span>红包文案</label><input type="text" placeholder="请输入红包文案, 16字以内" class="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600">仅限新用户</label>
+                  <div class="flex items-center space-x-4">
+                    <label class="flex items-center"><input type="radio" name="new_user" value="no" checked="" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"><span class="ml-2">否</span></label><label class="flex items-center"><input type="radio" name="new_user" value="yes" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"><span class="ml-2">是</span></label>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600"><span class="text-red-500 mr-1">*</span>发放限制</label><input type="text" value="1" class="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex items-center">
+                  <label class="w-32 text-right pr-4 flex-shrink-0 text-gray-600"><span class="text-red-500 mr-1">*</span>使用有效期</label>
+                  <div class="relative flex-grow">
+                    <select class="w-full p-2 border border-gray-300 rounded-md appearance-none bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option>有效天数</option>
+                      <option>30天</option>
+                      <option>60天</option>
+                      <option>90天</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                      <span class="iconify" data-icon="mdi:chevron-down"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 border-t flex justify-end space-x-2">
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+              创建</button><button class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">
+              重置
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+    // Sidebar toggle functionality
+    const sidebarToggles = document.querySelectorAll(&#39;.sidebar-toggle&#39;);
+    sidebarToggles.forEach(toggle => {
+        toggle.addEventListener(&#39;click&#39;, function(e) {
+            e.preventDefault();
+            const submenu = this.nextElementSibling;
+            const icon = this.querySelector(&#39;.iconify[data-icon="mdi:chevron-down"]&#39;);
+
+            if (submenu &amp;&amp; submenu.tagName === &#39;UL&#39;) {
+                submenu.classList.toggle(&#39;hidden&#39;);
+                this.classList.toggle(&#39;open&#39;);
+                if (icon) {
+                    icon.classList.toggle(&#39;rotate-180&#39;);
+                }
+            }
+        });
+    });
+
+    // Modal functionality
+    const openModalBtn = document.getElementById(&#39;open-modal-btn&#39;);
+    const closeModalBtn = document.getElementById(&#39;close-modal&#39;);
+    const modal = document.getElementById(&#39;create-modal&#39;);
+    const modalPanel = document.getElementById(&#39;modal-panel&#39;);
+
+    function showModal() {
+        modal.classList.remove(&#39;hidden&#39;);
+        document.body.style.overflow = &#39;hidden&#39;;
+        setTimeout(() => {
+            modalPanel.classList.remove(&#39;translate-x-full&#39;);
+        }, 10);
+    }
+
+    function hideModal() {
+        modalPanel.classList.add(&#39;translate-x-full&#39;);
+        setTimeout(() => {
+            modal.classList.add(&#39;hidden&#39;);
+            document.body.style.overflow = &#39;&#39;;
+        }, 300);
+    }
+
+    openModalBtn.addEventListener(&#39;click&#39;, showModal);
+    closeModalBtn.addEventListener(&#39;click&#39;, hideModal);
+
+    // Close modal when clicking on the background overlay
+    modal.addEventListener(&#39;click&#39;, function(event) {
+        if (event.target === modal) {
+            hideModal();
+        }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener(&#39;keydown&#39;, function(event) {
+        if (event.key === &#39;Escape&#39; &amp;&amp; !modal.classList.contains(&#39;hidden&#39;)) {
+            hideModal();
+        }
+    });
+});
+</script>
+  
+
+<script>
+    setTimeout(() => {
+      Holder.run({
+        domain: "placehold.co"
+      })
+    }, 100)
+  </script></body></html>'></iframe>
+                    </div>
+                  </div>
+
+                </body>
+                </html>
+            
